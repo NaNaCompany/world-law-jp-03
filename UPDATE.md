@@ -45,3 +45,11 @@ Initial empty shard template. Four navigation pages retain the existing publishe
 <!-- ministerial-type-review-20261213 -->
 - Added an explicit MinisterialOrdinance / ministerial-ordinance source classification. Every new source requires a pinned whole-batch source plan; unknown types, source mismatches, missing plans and tampered plan/source hashes are rejected by five negative checks. Existing ImperialOrder historical-treaty labels and reuse handling remain confined to their separately reviewed instruments.
 - JP03 now holds 1,564 CabinetOrder and 66 ImperialOrder snapshots plus 500 MinisterialOrdinance snapshots. Earlier 1,630 law HTML files and their source observations are preserved. New ministerial metadata, statutory reuse credit, four publisher integrations, GTM fallback, central banner and local-preview guard were checked across the complete generated site.
+
+<!-- world-law-jp-20261213-ministerial-batch2:source-verified -->
+## 2026-12-13 — 500 additional Japanese law snapshots
+
+- Official MinisterialOrdinance inventory freshly observed 2026-12-13T06:19:01.951085+00:00. Added 500 previously unrepresented law IDs. world-law-jp-03 now holds 2630 editions: 2630 newly covered laws and 0 newer editions. Existing 2130 edition HTML files and per-document observation dates are unchanged.
+- Independent source projection verified 336,107 retained text leaves, source-node order, parents and attributes. Omitted 6847 outermost table/formula/figure subtrees with exact position notices. Official-source excerpts are separately labelled. Revision IDs, amendment effective dates and source/text hashes retained; inventory/body type and status metadata agree.
+- All 2634 HTML pages, 2634 sitemap routes and 31,616 internal links checked. Existing four publisher integrations, GTM noscript, central book banner and local-preview guard placement preserved. Official legislative wording only, with source/reuse and processing notices.
+- Partial original-language text reproduction; not national completeness, independent legal-force certification, Google indexing, browser/device render QA or actual analytics/ad-delivery verification.

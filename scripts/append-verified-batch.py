@@ -133,11 +133,11 @@ def reviewed_newer_editions(task,selection):
 def prepare(task):
     selection=load(task/'selection.json');catalog=load(ROOT/'additions-catalog.json')
     law_type=selection.get('officialLawType','Act')
-    kinds={'Act':'act','CabinetOrder':'cabinet-order','ImperialOrder':'imperial-order'}
+    kinds={'Act':'act','CabinetOrder':'cabinet-order','ImperialOrder':'imperial-order','MinisterialOrdinance':'ministerial-ordinance'}
     assert law_type in kinds,'Official legal type requires a separately reviewed renderer/classification path'
     type_review={}
-    if law_type=='ImperialOrder':
-        assert selection.get('typeSourceReviewFile')=='type-source-review.json','Reviewed source plan required for ImperialOrder'
+    if law_type in ['ImperialOrder','MinisterialOrdinance']:
+        assert selection.get('typeSourceReviewFile')=='type-source-review.json','Reviewed source plan required for the selected legal type'
         review_raw=(task/'type-source-review.json').read_bytes()
         assert sha(review_raw)==selection.get('typeSourceReviewSha256'),'Reviewed source plan hash differs'
         plan=json.loads(review_raw.decode('utf-8'))
@@ -217,14 +217,14 @@ def prepare(task):
         rights_label='Japanese Copyright Act Article13(1)'
         if type_review:
             d['documentNature']=reviewed_source['documentNature']
-            assert d['documentNature'] in ['official-imperial-order','historical-treaty-or-explanation']
+            assert d['documentNature'] in {'ImperialOrder':['official-imperial-order','historical-treaty-or-explanation'],'MinisterialOrdinance':['official-ministerial-ordinance']}[law_type]
             d['sourceReuseReview']={'sourceSha256':reviewed_source['sourceSha256'],'documentNature':d['documentNature'],'basis':reviewed_source['reuseBasis'],'policy':reviewed_source['rightsPolicy'],'policyUrl':reviewed_source['rightsPolicyUrl'],'scope':'Official API classification and dated snapshot only; no independent certification of current domestic or international legal force.'}
             if d['documentNature']=='historical-treaty-or-explanation':
                 assert '条約' in title
                 d['rights']=reviewed_source['reuseBasis'];d['rightsUrl']=reviewed_source['rightsPolicyUrl'];rights_label='PDL1.0'
                 reuse[0]=reviewed_source['reuseBasis']
                 d['versionLabel']+=' Historical treaty instrument or treaty explanation in the official Japanese corpus. ImperialOrder is the e-Gov classification, not an independent statement of current international force.'
-            else:
+            elif law_type=='ImperialOrder':
                 assert '条約' not in title
         if intent=='newer-edition':
             old=sorted(reviewed[rid]['preservedEditions'],key=lambda x:x['revisionIdentifier'].split('_')[1])

@@ -53,7 +53,7 @@ private_checks=0
 if len(sys.argv)==2:
     task=Path(sys.argv[1]).resolve();accepted=load(task/'accepted-batch.json')
     selected_type=load(task/'selection.json').get('officialLawType')
-    type_plan=load(task/'type-source-review.json') if selected_type=='ImperialOrder' else None
+    type_plan=load(task/'type-source-review.json') if selected_type in ['ImperialOrder','MinisterialOrdinance'] else None
     type_sources={d['revisionIdentifier']:d for d in type_plan['documents']} if type_plan else {}
     if type_plan:assert type_plan['passed'] and type_plan['reviewedDocuments']==len(accepted['documents'])
     receipt_map={r['revisionIdentifier']:r for r in load(task/'source-receipts.json')['documents']} if selected_type else {}
@@ -62,7 +62,7 @@ if len(sys.argv)==2:
         raw=(task/('source-'+d['revisionIdentifier']+'.json')).read_bytes();source=json.loads(raw.decode('utf-8'));assert sha(raw)==d['sourceSha256']
         if selected_type:
             assert d['officialLawType']==source['law_info']['law_type']==source['revision_info']['law_type']==selected_type
-            assert d['kind']=={'Act':'act','CabinetOrder':'cabinet-order','ImperialOrder':'imperial-order'}[selected_type]
+            assert d['kind']=={'Act':'act','CabinetOrder':'cabinet-order','ImperialOrder':'imperial-order','MinisterialOrdinance':'ministerial-ordinance'}[selected_type]
             receipt=receipt_map[d['revisionIdentifier']]
             assert d['retrievedAt']==receipt['retrievedAt'] and d['sourceSha256']==receipt['sha256']
             if type_plan:
@@ -75,7 +75,7 @@ if len(sys.argv)==2:
         assert sha(article.encode())==d['fragmentSha256']
         assert 'data-nana-local-guard' in text and text.index('data-nana-local-guard')<text.index('src="https://')
         if type_plan:
-            assert '<dt>Official e-Gov classification</dt><dd>ImperialOrder</dd>' in text
+            assert '<dt>Official e-Gov classification</dt><dd>'+selected_type+'</dd>' in text
             assert '<dt>Document nature</dt><dd>'+d['documentNature']+'</dd>' in text
             if d['documentNature']=='historical-treaty-or-explanation':
                 assert d['rightsUrl']=='https://www.digital.go.jp/resources/open_data/public_data_license_v1.0'

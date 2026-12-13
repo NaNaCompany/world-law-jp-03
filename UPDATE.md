@@ -33,3 +33,15 @@ Initial empty shard template. Four navigation pages retain the existing publishe
 - Independent source projection verified 8,525 retained text leaves, source-node order, parents and attributes. Omitted 43 outermost table/formula/figure subtrees with exact position notices. Official-source excerpts are separately labelled. Revision IDs, amendment effective dates and source/text hashes retained; inventory/body type and status metadata agree.
 - All 1634 HTML pages, 1634 sitemap routes and 19,616 internal links checked. Existing four publisher integrations, GTM noscript, central book banner and local-preview guard placement preserved. Official legislative wording only, with source/reuse and processing notices.
 - Partial original-language text reproduction; not national completeness, independent legal-force certification, Google indexing, browser/device render QA or actual analytics/ad-delivery verification.
+
+<!-- world-law-jp-20261213-ministerial-batch1:source-verified -->
+## 2026-12-13 — 500 additional Japanese law snapshots
+
+- Official MinisterialOrdinance inventory freshly observed 2026-12-13T05:49:13.530707+00:00. Added 500 previously unrepresented law IDs. world-law-jp-03 now holds 2130 editions: 2130 newly covered laws and 0 newer editions. Existing 1630 edition HTML files and per-document observation dates are unchanged.
+- Independent source projection verified 286,284 retained text leaves, source-node order, parents and attributes. Omitted 5241 outermost table/formula/figure subtrees with exact position notices. Official-source excerpts are separately labelled. Revision IDs, amendment effective dates and source/text hashes retained; inventory/body type and status metadata agree.
+- All 2134 HTML pages, 2134 sitemap routes and 25,616 internal links checked. Existing four publisher integrations, GTM noscript, central book banner and local-preview guard placement preserved. Official legislative wording only, with source/reuse and processing notices.
+- Partial original-language text reproduction; not national completeness, independent legal-force certification, Google indexing, browser/device render QA or actual analytics/ad-delivery verification.
+
+<!-- ministerial-type-review-20261213 -->
+- Added an explicit MinisterialOrdinance / ministerial-ordinance source classification. Every new source requires a pinned whole-batch source plan; unknown types, source mismatches, missing plans and tampered plan/source hashes are rejected by five negative checks. Existing ImperialOrder historical-treaty labels and reuse handling remain confined to their separately reviewed instruments.
+- JP03 now holds 1,564 CabinetOrder and 66 ImperialOrder snapshots plus 500 MinisterialOrdinance snapshots. Earlier 1,630 law HTML files and their source observations are preserved. New ministerial metadata, statutory reuse credit, four publisher integrations, GTM fallback, central banner and local-preview guard were checked across the complete generated site.

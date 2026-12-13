@@ -4,14 +4,14 @@
   "publicBase": "https://nanalab.kr/world-law-jp-03/",
   "fullSplitComplete": false,
   "complete": false,
-  "scopeAsOf": "2026-12-13T04:07:01.148483+00:00",
+  "scopeAsOf": "2026-12-13T04:53:50.724256+00:00",
   "counts": {
-    "localLawDocuments": 500,
+    "localLawDocuments": 1000,
     "localNavigationPages": 4,
-    "localCanonicalPages": 504,
+    "localCanonicalPages": 1004,
     "localRedirectPages": 0,
-    "localHtmlPages": 504,
-    "newlyCoveredLawIDs": 500,
+    "localHtmlPages": 1004,
+    "newlyCoveredLawIDs": 1000,
     "additionalNewerEditions": 0
   },
   "interfaceLanguages": [
@@ -25,15 +25,16 @@
   "imagesProvided": false,
   "pdfsProvided": false,
   "translation": false,
-  "officialSourceExcerptDocuments": 6,
-  "omittedSubtrees": 1124,
+  "officialSourceExcerptDocuments": 61,
+  "omittedSubtrees": 1991,
   "scope": "Partial unofficial original-language legislative snapshots, not a complete national corpus or certification of legal force. Figures, tables and formulas are omitted with exact notices. Separate newer editions retain links to earlier snapshots.",
   "observationScope": {
     "earliest": "2026-12-13T04:07:01.148483+00:00",
-    "latest": "2026-12-13T04:07:01.148483+00:00",
+    "latest": "2026-12-13T04:53:50.724256+00:00",
     "observations": [
-      "2026-12-13T04:07:01.148483+00:00"
+      "2026-12-13T04:07:01.148483+00:00",
+      "2026-12-13T04:53:50.724256+00:00"
     ],
-    "meaning": "No law documents loaded in this initial shard template. Later documents retain individually dated source observations."
+    "meaning": "Individual dated official inventory and body observations; earlier snapshots retain their original dates. Not certification of current legal force or national completeness."
   }
 }

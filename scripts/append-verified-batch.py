@@ -226,7 +226,7 @@ def prepare(task):
     for filename in ['collection-scope.json','site-manifest.json','publication.json','publisher-status.json']:
         manifest=load(ROOT/filename);manifest['scopeAsOf']=observations[-1]
         manifest['counts'].update(localLawDocuments=total,localCanonicalPages=total+4,localHtmlPages=total+4,newlyCoveredLawIDs=new_laws,additionalNewerEditions=total-new_laws)
-        manifest['observationScope'].update(earliest=observations[0],latest=observations[-1],observations=observations)
+        manifest['observationScope'].update(earliest=observations[0],latest=observations[-1],observations=observations,meaning='Individual dated official inventory and body observations; earlier snapshots retain their original dates. Not certification of current legal force or national completeness.')
         if filename=='collection-scope.json':
             manifest['officialSourceExcerptDocuments']=sum(bool(d['officialSourceExcerpt']) for d in all_docs);manifest['omittedSubtrees']=sum(len(d['omissions']) for d in all_docs)
         save(ROOT/filename,manifest)

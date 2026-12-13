@@ -53,3 +53,11 @@ Initial empty shard template. Four navigation pages retain the existing publishe
 - Independent source projection verified 336,107 retained text leaves, source-node order, parents and attributes. Omitted 6847 outermost table/formula/figure subtrees with exact position notices. Official-source excerpts are separately labelled. Revision IDs, amendment effective dates and source/text hashes retained; inventory/body type and status metadata agree.
 - All 2634 HTML pages, 2634 sitemap routes and 31,616 internal links checked. Existing four publisher integrations, GTM noscript, central book banner and local-preview guard placement preserved. Official legislative wording only, with source/reuse and processing notices.
 - Partial original-language text reproduction; not national completeness, independent legal-force certification, Google indexing, browser/device render QA or actual analytics/ad-delivery verification.
+
+<!-- world-law-jp-20261213-ministerial-batch3:source-verified -->
+## 2026-12-13 — 500 additional Japanese law snapshots
+
+- Official MinisterialOrdinance inventory freshly observed 2026-12-13T06:47:23.946022+00:00. Added 500 previously unrepresented law IDs. world-law-jp-03 now holds 3130 editions: 3130 newly covered laws and 0 newer editions. Existing 2630 edition HTML files and per-document observation dates are unchanged.
+- Independent source projection verified 268,653 retained text leaves, source-node order, parents and attributes. Omitted 4419 outermost table/formula/figure subtrees with exact position notices. Official-source excerpts are separately labelled. Revision IDs, amendment effective dates and source/text hashes retained; inventory/body type and status metadata agree.
+- All 3134 HTML pages, 3134 sitemap routes and 37,616 internal links checked. Existing four publisher integrations, GTM noscript, central book banner and local-preview guard placement preserved. Official legislative wording only, with source/reuse and processing notices.
+- Partial original-language text reproduction; not national completeness, independent legal-force certification, Google indexing, browser/device render QA or actual analytics/ad-delivery verification.

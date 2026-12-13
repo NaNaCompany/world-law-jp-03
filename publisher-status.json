@@ -4,14 +4,14 @@
   "publicBase": "https://nanalab.kr/world-law-jp-03/",
   "fullSplitComplete": false,
   "complete": false,
-  "scopeAsOf": "2026-12-13T06:19:01.951085+00:00",
+  "scopeAsOf": "2026-12-13T06:47:23.946022+00:00",
   "counts": {
-    "localLawDocuments": 2630,
+    "localLawDocuments": 3130,
     "localNavigationPages": 4,
-    "localCanonicalPages": 2634,
+    "localCanonicalPages": 3134,
     "localRedirectPages": 0,
-    "localHtmlPages": 2634,
-    "newlyCoveredLawIDs": 2630,
+    "localHtmlPages": 3134,
+    "newlyCoveredLawIDs": 3130,
     "additionalNewerEditions": 0
   },
   "interfaceLanguages": [
@@ -23,14 +23,15 @@
   "sitemap": "sitemap.xml",
   "observationScope": {
     "earliest": "2026-12-13T04:07:01.148483+00:00",
-    "latest": "2026-12-13T06:19:01.951085+00:00",
+    "latest": "2026-12-13T06:47:23.946022+00:00",
     "observations": [
       "2026-12-13T04:07:01.148483+00:00",
       "2026-12-13T04:53:50.724256+00:00",
       "2026-12-13T05:12:38.883382+00:00",
       "2026-12-13T05:33:40.894734+00:00",
       "2026-12-13T05:49:13.530707+00:00",
-      "2026-12-13T06:19:01.951085+00:00"
+      "2026-12-13T06:19:01.951085+00:00",
+      "2026-12-13T06:47:23.946022+00:00"
     ],
     "meaning": "Individual dated official inventory and body observations; earlier snapshots retain their original dates. Not certification of current legal force or national completeness."
   }

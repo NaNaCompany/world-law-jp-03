@@ -25,3 +25,11 @@ Initial empty shard template. Four navigation pages retain the existing publishe
 - Independent source projection verified 44,916 retained text leaves, source-node order, parents and attributes. Omitted 560 outermost table/formula/figure subtrees with exact position notices. Official-source excerpts are separately labelled. Revision IDs, amendment effective dates and source/text hashes retained; inventory/body type and status metadata agree.
 - All 1568 HTML pages, 1568 sitemap routes and 18,824 internal links checked. Existing four publisher integrations, GTM noscript, central book banner and local-preview guard placement preserved. Official legislative wording only, with source/reuse and processing notices.
 - Partial original-language text reproduction; not national completeness, independent legal-force certification, Google indexing, browser/device render QA or actual analytics/ad-delivery verification.
+
+<!-- world-law-jp-20261213-imperial-batch1:source-verified -->
+## 2026-12-13 — 66 additional Japanese law snapshots
+
+- Official ImperialOrder inventory freshly observed 2026-12-13T05:33:40.894734+00:00. Added 66 previously unrepresented law IDs. world-law-jp-03 now holds 1630 editions: 1630 newly covered laws and 0 newer editions. Existing 1564 edition HTML files and per-document observation dates are unchanged.
+- Independent source projection verified 8,525 retained text leaves, source-node order, parents and attributes. Omitted 43 outermost table/formula/figure subtrees with exact position notices. Official-source excerpts are separately labelled. Revision IDs, amendment effective dates and source/text hashes retained; inventory/body type and status metadata agree.
+- All 1634 HTML pages, 1634 sitemap routes and 19,616 internal links checked. Existing four publisher integrations, GTM noscript, central book banner and local-preview guard placement preserved. Official legislative wording only, with source/reuse and processing notices.
+- Partial original-language text reproduction; not national completeness, independent legal-force certification, Google indexing, browser/device render QA or actual analytics/ad-delivery verification.

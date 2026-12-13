@@ -133,8 +133,18 @@ def reviewed_newer_editions(task,selection):
 def prepare(task):
     selection=load(task/'selection.json');catalog=load(ROOT/'additions-catalog.json')
     law_type=selection.get('officialLawType','Act')
-    kinds={'Act':'act','CabinetOrder':'cabinet-order'}
+    kinds={'Act':'act','CabinetOrder':'cabinet-order','ImperialOrder':'imperial-order'}
     assert law_type in kinds,'Official legal type requires a separately reviewed renderer/classification path'
+    type_review={}
+    if law_type=='ImperialOrder':
+        assert selection.get('typeSourceReviewFile')=='type-source-review.json','Reviewed source plan required for ImperialOrder'
+        review_raw=(task/'type-source-review.json').read_bytes()
+        assert sha(review_raw)==selection.get('typeSourceReviewSha256'),'Reviewed source plan hash differs'
+        plan=json.loads(review_raw.decode('utf-8'))
+        assert plan['passed'] and plan['officialLawType']==law_type
+        type_review={d['revisionIdentifier']:d for d in plan['documents']}
+        assert len(type_review)==plan['reviewedDocuments']==len(selection['selected'])
+        assert set(type_review)=={r['current_revision_info']['law_revision_id'] for r in selection['selected']}
     source_receipts={}
     if (task/'source-receipts.json').exists():
         source_receipts={d['revisionIdentifier']:d for d in load(task/'source-receipts.json')['documents']}
@@ -161,6 +171,11 @@ def prepare(task):
         if source_receipts:
             receipt=source_receipts[rid];assert receipt['sha256']==sha(raw) and receipt['lawIdentifier']==law_id
         assert data['law_info']['law_id']==law_id and data['revision_info']['law_revision_id']==rid
+        if type_review:
+            reviewed_source=type_review[rid]
+            assert reviewed_source['lawIdentifier']==law_id and reviewed_source['sourceSha256']==sha(raw),'Reviewed source identity or raw hash differs'
+            assert reviewed_source['officialLawType']==law_type and reviewed_source['kind']==kinds[law_type]
+            assert data['law_full_text']['attr']['Lang']=='ja'
         assert data['revision_info']['amendment_enforcement_date']==revision['amendment_enforcement_date']
         # Body API titles can encode official furigana; compare the base wording.
         body_title=data['revision_info']['law_title']
@@ -175,6 +190,9 @@ def prepare(task):
             assert 'data-source-sha256="'+sha(raw)+'"' in (ROOT/path).read_text(encoding='utf-8'),'Refuse unrelated untracked page'
         fragment,text,rendering,omissions=render(data['law_full_text'],official)
         proof=verify_projection(data['law_full_text'],fragment)
+        if type_review:
+            assert reviewed_source['retainedTextSha256']==sha(text) and reviewed_source['fragmentSha256']==sha(fragment)
+            assert reviewed_source['sourceTreeSha256']==rendering['sourceTreeSha256'] and reviewed_source['projection']==proof
         if intent=='newer-edition':
             assert sha(fragment)==reviewed[rid]['fragmentSha256'] and sha(text)==reviewed[rid]['textSha256']
         assert rendering['structureCounts'].get('MainProvision',0)==1 and text.strip()
@@ -196,15 +214,29 @@ def prepare(task):
         d['titleMetadataComparison']={'bodyTitle':body_title,'inventoryTitle':revision['law_title'],'comparison':'Official Ruby/Rt markup and outer ASCII whitespace ignored for metadata comparison only; original source tree and body metadata retained unchanged.','matched':True}
         d['editionIntent']=intent
         d['kind']=kinds[law_type];d['officialLawType']=law_type
+        rights_label='Japanese Copyright Act Article13(1)'
+        if type_review:
+            d['documentNature']=reviewed_source['documentNature']
+            assert d['documentNature'] in ['official-imperial-order','historical-treaty-or-explanation']
+            d['sourceReuseReview']={'sourceSha256':reviewed_source['sourceSha256'],'documentNature':d['documentNature'],'basis':reviewed_source['reuseBasis'],'policy':reviewed_source['rightsPolicy'],'policyUrl':reviewed_source['rightsPolicyUrl'],'scope':'Official API classification and dated snapshot only; no independent certification of current domestic or international legal force.'}
+            if d['documentNature']=='historical-treaty-or-explanation':
+                assert '条約' in title
+                d['rights']=reviewed_source['reuseBasis'];d['rightsUrl']=reviewed_source['rightsPolicyUrl'];rights_label='PDL1.0'
+                reuse[0]=reviewed_source['reuseBasis']
+                d['versionLabel']+=' Historical treaty instrument or treaty explanation in the official Japanese corpus. ImperialOrder is the e-Gov classification, not an independent statement of current international force.'
+            else:
+                assert '条約' not in title
         if intent=='newer-edition':
             old=sorted(reviewed[rid]['preservedEditions'],key=lambda x:x['revisionIdentifier'].split('_')[1])
             latest=old[-1]
             d['lineage']={'previousDocumentId':Path(latest['path']).stem,'previousRevisionIdentifier':latest['revisionIdentifier'],'previousCanonicalUrl':latest['canonicalUrl'],'previousHtmlSha256':latest['htmlSha256'],'previousArticleSha256':latest['articleSha256'],'preservedEditions':old,'meaning':'Earlier recorded snapshots remain at their original canonical URLs. Historical relative to this newer dated API revision; not independent legal-force certification.'}
         metadata={'Law ID':law_id,'Revision ID':rid,'Revision amendment effective date':d['effectiveDate'],'Original promulgation date':d['promulgationDate'],'Amendment promulgation date':d['amendmentPromulgationDate'],'Retrieved at':retrieved,'Current revision observed at':selection['scopeAsOf'],'Edition scope':scope}
+        if type_review:
+            metadata.update({'Official e-Gov classification':law_type,'Document nature':d['documentNature'],'Reuse basis':d['sourceReuseReview']['basis']})
         article='<article lang="ja" data-source-sha256="'+d['sourceSha256']+'" data-text-sha256="'+d['textSha256']+'">'+fragment+'</article>'
         head=re.sub(r'<title>.*?</title>','<title>'+escape(title)+'</title>',prefix,count=1,flags=re.S)
         head=re.sub(r'(<link rel="canonical" href=")[^"]+(">)',lambda m:m[1]+url+m[2],head,count=1)
-        page=head+'<main><h1>'+escape(title)+'</h1><p class="edition">'+escape(d['versionLabel'])+'</p><dl>'+''.join('<dt>'+escape(k)+'</dt><dd>'+escape(str(v or 'Not specified'))+'</dd>' for k,v in metadata.items())+'</dl><p><a href="'+official+'">Official source</a> · <a href="'+source+'">Exact revision source data</a> · <a href="'+escape(selection['receipts'][0]['url'],quote=True)+'">Dated '+escape(law_type)+' inventory</a></p><p class="scope">Unofficial processed original-language partial text snapshot. Tables, figures and formulas are omitted with position notices. No translation or completeness certification.'+escape(excerpt_notice)+'</p>'+article+'<section class="provenance"><h2>Source and reuse</h2><p><a href="'+d['rightsUrl']+'">Japanese Copyright Act Article13(1)</a> · <a href="https://laws.e-gov.go.jp/terms">e-Gov terms</a> · <a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0">PDL1.0</a></p><ul>'+''.join('<li>'+escape(t)+'</li>' for t in reuse)+'</ul><p>Original source SHA-256: '+d['sourceSha256']+'<br>Retained source text SHA-256: '+d['textSha256']+'</p></section></main>'+suffix
+        page=head+'<main><h1>'+escape(title)+'</h1><p class="edition">'+escape(d['versionLabel'])+'</p><dl>'+''.join('<dt>'+escape(k)+'</dt><dd>'+escape(str(v or 'Not specified'))+'</dd>' for k,v in metadata.items())+'</dl><p><a href="'+official+'">Official source</a> · <a href="'+source+'">Exact revision source data</a> · <a href="'+escape(selection['receipts'][0]['url'],quote=True)+'">Dated '+escape(law_type)+' inventory</a></p><p class="scope">Unofficial processed original-language partial text snapshot. Tables, figures and formulas are omitted with position notices. No translation or completeness certification.'+escape(excerpt_notice)+'</p>'+article+'<section class="provenance"><h2>Source and reuse</h2><p><a href="'+d['rightsUrl']+'">'+escape(rights_label)+'</a> · <a href="https://laws.e-gov.go.jp/terms">e-Gov terms</a> · <a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0">PDL1.0</a></p><ul>'+''.join('<li>'+escape(t)+'</li>' for t in reuse)+'</ul><p>Original source SHA-256: '+d['sourceSha256']+'<br>Retained source text SHA-256: '+d['textSha256']+'</p></section></main>'+suffix
         if intent=='newer-edition':
             history='<section class="edition-history" id="edition-history"><h2>Earlier recorded editions</h2><p>Historical snapshots relative to the newer revision above. Their original text, source observations and canonical URLs are retained.</p><ul>'+''.join('<li><a href="'+escape(p['canonicalUrl'],quote=True)+'">Historical snapshot · '+escape(p['revisionIdentifier'])+'</a></li>' for p in d['lineage']['preservedEditions'])+'</ul></section>'
             page=page.replace('</main>',history+'</main>',1)

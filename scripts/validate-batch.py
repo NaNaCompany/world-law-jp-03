@@ -53,20 +53,33 @@ private_checks=0
 if len(sys.argv)==2:
     task=Path(sys.argv[1]).resolve();accepted=load(task/'accepted-batch.json')
     selected_type=load(task/'selection.json').get('officialLawType')
+    type_plan=load(task/'type-source-review.json') if selected_type=='ImperialOrder' else None
+    type_sources={d['revisionIdentifier']:d for d in type_plan['documents']} if type_plan else {}
+    if type_plan:assert type_plan['passed'] and type_plan['reviewedDocuments']==len(accepted['documents'])
     receipt_map={r['revisionIdentifier']:r for r in load(task/'source-receipts.json')['documents']} if selected_type else {}
     spec=importlib.util.spec_from_file_location('batch_renderer',ROOT/'scripts/append-verified-batch.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     for d in accepted['documents']:
         raw=(task/('source-'+d['revisionIdentifier']+'.json')).read_bytes();source=json.loads(raw.decode('utf-8'));assert sha(raw)==d['sourceSha256']
         if selected_type:
             assert d['officialLawType']==source['law_info']['law_type']==source['revision_info']['law_type']==selected_type
-            assert d['kind']=={'Act':'act','CabinetOrder':'cabinet-order'}[selected_type]
+            assert d['kind']=={'Act':'act','CabinetOrder':'cabinet-order','ImperialOrder':'imperial-order'}[selected_type]
             receipt=receipt_map[d['revisionIdentifier']]
             assert d['retrievedAt']==receipt['retrievedAt'] and d['sourceSha256']==receipt['sha256']
+            if type_plan:
+                reviewed=type_sources[d['revisionIdentifier']]
+                assert d['documentNature']==reviewed['documentNature'] and d['sourceReuseReview']['sourceSha256']==sha(raw)==reviewed['sourceSha256']
+                assert d['sourceReuseReview']['basis']==reviewed['reuseBasis'] and d['sourceReuseReview']['policy']=='PDL1.0'
         text=(ROOT/d['localPath']).read_text(encoding='utf-8');assert sha(text.encode())==d['htmlSha256']
         article=re.search(r'<article\b[^>]*>(.*?)</article>',text,re.S).group(1)
         module.verify_projection(source['law_full_text'],article)
         assert sha(article.encode())==d['fragmentSha256']
         assert 'data-nana-local-guard' in text and text.index('data-nana-local-guard')<text.index('src="https://')
+        if type_plan:
+            assert '<dt>Official e-Gov classification</dt><dd>ImperialOrder</dd>' in text
+            assert '<dt>Document nature</dt><dd>'+d['documentNature']+'</dd>' in text
+            if d['documentNature']=='historical-treaty-or-explanation':
+                assert d['rightsUrl']=='https://www.digital.go.jp/resources/open_data/public_data_license_v1.0'
+                assert 'not an independent statement of current international force' in text and 'PDL1.0' in d['reuseConditions'][0]
         private_checks+=1
     if accepted.get('editionIntent')=='newer-edition':
         reviewed=module.reviewed_newer_editions(task,load(task/'selection.json'))

@@ -6,12 +6,12 @@
   "complete": false,
   "scopeAsOf": "2026-12-13T06:47:23.946022+00:00",
   "counts": {
-    "localLawDocuments": 3130,
+    "localLawDocuments": 3371,
     "localNavigationPages": 4,
-    "localCanonicalPages": 3134,
+    "localCanonicalPages": 3375,
     "localRedirectPages": 0,
-    "localHtmlPages": 3134,
-    "newlyCoveredLawIDs": 3130,
+    "localHtmlPages": 3375,
+    "newlyCoveredLawIDs": 3371,
     "additionalNewerEditions": 0
   },
   "interfaceLanguages": [

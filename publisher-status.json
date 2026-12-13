@@ -4,14 +4,14 @@
   "publicBase": "https://nanalab.kr/world-law-jp-03/",
   "fullSplitComplete": false,
   "complete": false,
-  "scopeAsOf": null,
+  "scopeAsOf": "2026-12-13T04:07:01.148483+00:00",
   "counts": {
-    "localLawDocuments": 0,
+    "localLawDocuments": 500,
     "localNavigationPages": 4,
-    "localCanonicalPages": 4,
+    "localCanonicalPages": 504,
     "localRedirectPages": 0,
-    "localHtmlPages": 4,
-    "newlyCoveredLawIDs": 0,
+    "localHtmlPages": 504,
+    "newlyCoveredLawIDs": 500,
     "additionalNewerEditions": 0
   },
   "interfaceLanguages": [
@@ -22,9 +22,11 @@
   ],
   "sitemap": "sitemap.xml",
   "observationScope": {
-    "earliest": null,
-    "latest": null,
-    "observations": [],
+    "earliest": "2026-12-13T04:07:01.148483+00:00",
+    "latest": "2026-12-13T04:07:01.148483+00:00",
+    "observations": [
+      "2026-12-13T04:07:01.148483+00:00"
+    ],
     "meaning": "No law documents loaded in this initial shard template. Later documents retain individually dated source observations."
   }
 }

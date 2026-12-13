@@ -1,3 +1,11 @@
 # Updates
 
 Initial empty shard template. Four navigation pages retain the existing publisher integrations, local-host guard, source/reuse notices and shared book banner. No law documents have been added or published by this preparation step.
+
+<!-- world-law-jp-20261213-cabinet-batch3:source-verified -->
+## 2026-12-13 — 500 additional Japanese law snapshots
+
+- Official CabinetOrder inventory freshly observed 2026-12-13T04:07:01.148483+00:00. Added 500 previously unrepresented law IDs. world-law-jp-03 now holds 500 editions: 500 newly covered laws and 0 newer editions. Existing 0 edition HTML files and per-document observation dates are unchanged.
+- Independent source projection verified 125,607 retained text leaves, source-node order, parents and attributes. Omitted 1124 outermost table/formula/figure subtrees with exact position notices. Official-source excerpts are separately labelled. Revision IDs, amendment effective dates and source/text hashes retained; inventory/body type and status metadata agree.
+- All 504 HTML pages, 504 sitemap routes and 6,056 internal links checked. Existing four publisher integrations, GTM noscript, central book banner and local-preview guard placement preserved. Official legislative wording only, with source/reuse and processing notices.
+- Partial original-language text reproduction; not national completeness, independent legal-force certification, Google indexing, browser/device render QA or actual analytics/ad-delivery verification.
